@@ -8,6 +8,10 @@ Optional:
     - subnet_id
     - tags
     - vpc_id
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -16,6 +20,11 @@ EOT
     subnet_id                       = optional(string)
     tags                            = optional(map(string))
     vpc_id                          = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 
